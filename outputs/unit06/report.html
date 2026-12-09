@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Security Brief Report</title>
+</head>
+<body>
+  <h1>Security Brief</h1>
+  <p>Total alerts: 2 | Invalid rows rejected: 0</p>
+  <label for="acct">Filter by account:</label>
+  <input id="acct" type="text" placeholder="e.g. alice" oninput="filterRows()" />
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr>
+        <th>Window Start</th>
+        <th>Account</th>
+        <th>Detector</th>
+        <th>Score</th>
+        <th>Reason</th>
+      </tr>
+    </thead>
+    <tbody id="alert-body">
+      <tr data-account="(multiple)"><td>2026-01-10T10:10:00+00:00</td><td>(multiple)</td><td>rules</td><td>6.0</td><td>R03: Spraying from 198.51.100.5 across 3 accounts (3 fails)</td></tr>
+<tr data-account="alice"><td>2026-01-10T10:00:00+00:00</td><td>alice</td><td>rules</td><td>4.0</td><td>R01: 3 failures followed by 1 success(es)</td></tr>
+    </tbody>
+  </table>
+  <script>
+    function filterRows() {
+      const q = document.getElementById("acct").value.trim().toLowerCase();
+      const rows = document.querySelectorAll("#alert-body tr[data-account]");
+      rows.forEach((r) => {
+        const acc = r.getAttribute("data-account").toLowerCase();
+        r.style.display = !q || acc.includes(q) ? "" : "none";
+      });
+    }
+  </script>
+</body>
+</html>
