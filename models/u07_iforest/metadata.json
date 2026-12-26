@@ -1,0 +1,37 @@
+{
+  "version": "u07-iforest-v1-fallback",
+  "seed": 42,
+  "feature_names": [
+    "is_fail",
+    "prev_fails",
+    "distinct_ip_users",
+    "country_changed",
+    "mins_since_last_capped",
+    "hour"
+  ],
+  "split_days": {
+    "train": "1-7",
+    "val": "8-10",
+    "test": "11-14"
+  },
+  "frozen_threshold": 0.638574,
+  "validation_f1": 0.9167,
+  "test_rule_metrics": {
+    "precision": 0.7857,
+    "recall": 0.9167,
+    "f1": 0.8462,
+    "tn": 991,
+    "fp": 15,
+    "fn": 5,
+    "tp": 55
+  },
+  "test_iforest_metrics": {
+    "precision": 0.875,
+    "recall": 0.9333,
+    "f1": 0.9032,
+    "tn": 998,
+    "fp": 8,
+    "fn": 4,
+    "tp": 56
+  }
+}
