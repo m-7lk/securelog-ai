@@ -1,0 +1,3 @@
+window_start,account,detector,score,reason
+2026-01-10T10:10:00+00:00,(multiple),rules,6.0,R03: Spraying from 198.51.100.5 across 3 accounts (3 fails)
+2026-01-10T10:00:00+00:00,alice,rules,4.0,R01: 3 failures followed by 1 success(es)
